@@ -1,0 +1,95 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>مِران</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#10131B"><link rel="icon" href="icon-192.png">
+<meta name="claude:search" content="تطبيق لياقة داكن للهاتف: مؤقت تمرين وراحة، تمارين ومجموعات وأوزان، سجل وإحصاءات، بالعربية والإنجليزية. Gym workout tracker.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#10131B;--c:#202838;--b2:#171D29;--l:#C8F169;--g:#35D6A0;--y:#55C9E8;--t:#fff;--m:#A7B1C2;--ln:#303B4C;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:var(--bg)}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--t);font:15px/1.5 'IBM Plex Sans Arabic',system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:16px 14px 96px;animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:25px}h2{font-size:17px;margin:20px 0 8px}small{color:var(--m)}
+button,input,select{font:inherit;color:var(--t);background:var(--b2);border:1px solid var(--ln);border-radius:13px;padding:10px 12px;min-width:0}
+button{cursor:pointer;font-weight:700;transition:transform .15s}button:active{transform:scale(.95)}:focus-visible{outline:2px solid var(--y)}
+input,select{width:100%;margin-top:4px}
+.go{background:linear-gradient(120deg,var(--l),var(--g));color:#10131B;border:0;width:100%;padding:14px}
+.card{background:var(--c);border:1px solid var(--ln);border-radius:20px;padding:14px;margin-bottom:10px}
+.hero{background:linear-gradient(140deg,#2b3a35,var(--c) 70%)}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid .card{text-align:center;padding:10px 4px;margin:0}.grid b{display:block;font-size:18px;color:var(--l)}
+.big{font-size:40px;font-weight:700;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+.ring{width:190px;height:190px;border-radius:50%;margin:8px auto;padding:12px;background:conic-gradient(var(--y) var(--a,360deg),var(--ln) 0)}.ring .big{background:var(--c);height:100%;border-radius:50%;display:grid;place-content:center}
+.chart{display:flex;gap:6px;height:130px;align-items:flex-end;text-align:center}.chart div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;font-size:11px;color:var(--m)}.chart i{display:block;min-height:3px;border-radius:6px;background:linear-gradient(var(--l),var(--g));animation:up .6s}@keyframes up{from{height:0}}
+.chip{display:inline-block;margin:3px;padding:4px 10px;border-radius:20px;font-size:13px;background:var(--b2);border:1px solid var(--k,var(--ln));cursor:pointer}
+.tl{border-inline-start:2px solid var(--g);padding-inline-start:12px}
+nav{position:fixed;inset:auto 0 0;display:flex;background:var(--b2);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--m);font-size:12px;padding:6px 0}nav span{display:block;font-size:20px}nav .on{color:var(--l);background:var(--c)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main id="v"></main><nav id="nav"></nav><script>
+const A='app|home|work|hist|stats|set|start|pause|resume|finish|active|idle|today|exs|week|recent|all|new|name|muscle|reps|kg|addset|rest|reset|go|date|in|out|restm|price|save|cancel|edit|del|sure|empty|count|sets|vol|pr|day|month|cur|hi|you|add|freq|last|bad|done|ns|total',
+S={ar:'مِران|الرئيسية|التمرين|السجل|الإحصاءات|الإعدادات|ابدأ التمرين|إيقاف مؤقت|استئناف|إنهاء وحفظ|تمرين جارٍ|لا يوجد تمرين جارٍ|مدة اليوم|التمارين|هذا الأسبوع|آخر الجلسات|كل السجل|تمرين جديد|اسم التمرين|العضلة|التكرارات|الوزن (كغ)|إضافة مجموعة|مؤقت الراحة|إعادة|ابدأ|التاريخ|وقت الدخول|وقت الخروج|الراحة (دقيقة)|سعر الساعة|حفظ|إلغاء|تعديل|حذف|اضغط للتأكيد|لا توجد جلسات بعد|الجلسات|المجموعات|مجموع التكرارات|الأرقام القياسية وتطور الوزن|اليوم|هذا الشهر|العملة|مرحباً|اسمك|إضافة جلسة يدوياً|تكرار العضلات|آخر تدريب|تحقق من الأوقات والراحة|انتهت الراحة!|تعذّر الحفظ|الإجمالي',
+en:'Miran|Home|Workout|History|Stats|Settings|Start workout|Pause|Resume|Finish & save|Workout active|No active workout|Today|Exercises|This week|Recent sessions|All history|New workout|Name|Muscle|Reps|Weight (kg)|Add set|Rest timer|Reset|Start|Date|Clock in|Clock out|Rest (min)|Hourly rate|Save|Cancel|Edit|Delete|Tap to confirm|No sessions yet|Workouts|Sets|Reps total|Records & weight progress|Today|This month|Currency|Welcome|Your name|Add session manually|Muscle frequency|Last trained|Check the times and rest|Rest is over!|Could not save|Total'},
+M=[['صدر','Chest'],['ظهر','Back'],['أكتاف','Shoulders'],['بايسبس','Biceps'],['ترايسبس','Triceps'],['سواعد','Forearms'],['أرجل','Legs'],['بطن','Abs'],['سمانة','Calves']],
+K=['#C8F169','#35D6A0','#55C9E8','#B79CFF','#FF9D7A','#F5D35B','#7EA8FF','#FF85B3','#6FE3D6'],$=s=>document.querySelector(s);
+let D={list:[],price:10,cur:'$',lang:'ar',live:null,user:'',rt:{dur:60,left:60,end:0}},view='home',E=null,pick=0,ac;
+try{Object.assign(D,JSON.parse(localStorage.getItem('miran'))||{})}catch(e){}
+const t=k=>S[D.lang].split('|')[A.split('|').indexOf(k)],L=()=>D.lang=='ar'?0:1,loc=()=>L()?'en-GB':'ar-u-ca-gregory-nu-latn',
+esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),save=()=>{try{localStorage.setItem('miran',JSON.stringify(D))}catch(e){alertMsg(t('ns'))}},
+p=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),hm=d=>p(d.getHours())+':'+p(d.getMinutes()),
+clk=ms=>{const s=Math.max(0,Math.floor(ms/1000));return p(s/3600|0)+':'+p((s/60|0)%60)+':'+p(s%60)},
+dur=ms=>{const m=Math.round(ms/6e4);return p(m/60|0)+':'+p(m%60)},fd=s=>new Date(s+'T12:00').toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}),
+sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),exs=s=>s.ex||[],sets=a=>a.flatMap(s=>exs(s).flatMap(e=>e.s)),
+btn=(a,l,c='',i='')=>`<button type="button" class="${c}" data-a="${a}" data-i="${i}">${l}</button>`,
+field=(k,l,v,type='text',x='')=>`<label><small>${l}</small><input id="${k}" type="${type}" value="${esc(v)}" ${x}></label>`,
+grid=a=>'<div class="grid">'+a.map(([v,l])=>`<div class="card"><b>${v}</b><small>${l}</small></div>`).join('')+'</div>';
+function alertMsg(m){const d=document.createElement('div');d.className='card';d.setAttribute('role','status');d.style.cssText='position:fixed;bottom:90px;left:16px;right:16px;text-align:center;border-color:var(--l)';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2200)}
+function chart(){const n=new Date(),a=[...Array(7)].map((_,i)=>{const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-6+i);return[d,sum(D.list.filter(s=>s.d==ymd(d)),s=>s.w)/6e4]}),mx=Math.max(1,...a.map(x=>x[1]));
+return'<div class="card chart">'+a.map(([d,m])=>`<div>${Math.round(m)||''}<i style="height:${m/mx*75}%"></i>${d.toLocaleDateString(loc(),{weekday:'narrow'})}</div>`).join('')+'</div>'}
+function card(s,full){const i=D.list.indexOf(s),ms=[...new Set(exs(s).map(e=>e.m))];
+return`<div class="tl"><div class="card"><b>${esc(s.n||t('work'))}</b><br><small>${fd(s.d)}<br>${t('in')} ${s.i} | ${t('out')} ${s.o}<br>${t('total')} ${dur(s.w)} | ${t('rest')} ${dur(s.r)} | ${(s.w/36e5*s.p).toFixed(2)} ${esc(D.cur)}</small><div>${ms.map(m=>`<span class="chip" style="--k:${K[m]}">${M[m][L()]}</span>`).join('')}</div>${full?exs(s).map(e=>`<div>${esc(e.n)}: <small dir="ltr">${e.s.map(x=>x[0]+'×'+x[1]+'kg').join(', ')}</small></div>`).join('')+`<div class="row">${btn('edit',t('edit'),'',i)}${btn('del',t('del'),'',i)}</div>`:''}</div></div>`}
+function exUI(o){return`<div class="card">${field('en',t('exs'),'')}<label><small>${t('muscle')}</small><select id="em">${M.map((m,i)=>`<option value="${i}" ${i==pick?'selected':''}>${m[L()]}</option>`).join('')}</select></label><div class="row">${field('er',t('reps'),10,'number','min="1"')}${field('ew',t('kg'),0,'number','min="0" step="any"')}</div>${btn('set',t('addset'),'go')}</div>`+exs(o).map((e,i)=>`<div class="card" style="border-color:${K[e.m]}"><b>${esc(e.n)}</b> <small>${M[e.m][L()]}</small><div>${e.s.map((x,j)=>`<span class="chip" dir="ltr" data-a="pop" data-i="${i}.${j}">${x[0]}×${x[1]}kg ✎</span>`).join('')}</div>${btn('rmex',t('del'),'',i)}</div>`).join('')}
+const V={
+home(){const now=new Date(),td=D.list.filter(s=>s.d==ymd(now));return`<h1>${t('hi')} ${esc(D.user)}</h1><small id="now"></small><div class="card hero"><small>${t(D.live?'active':'idle')}</small><div class="big" id="wt">00:00:00</div>${btn(D.live?'to':'start',t(D.live?'resume':'start'),'go','work')}</div>${grid([[dur(sum(td,s=>s.w)),t('today')],[td.reduce((n,s)=>n+exs(s).length,0),t('exs')],[dur(sum(week(),s=>s.w)),t('week')]])}<h2>${t('week')}</h2>${chart()}<h2>${t('recent')}</h2>${sorted().slice(0,3).map(s=>card(s)).join('')||t('empty')}${btn('to',t('all'),'go','hist')}`},
+work(){const v=D.live;let h=`<h1>${t('work')}</h1>`;
+if(v)h+=`<div class="card hero">${field('ln',t('name'),v.n||'')}<div class="big" id="wt"></div><div class="row">${btn('pause',t(v.b?'resume':'pause'))}${btn('finish',t('finish'),'go')}</div></div><h2>${t('rest')}</h2><div class="card"><div class="ring" id="ring"><div class="big" id="rc"></div></div><div class="row">${[30,60,90,120].map(n=>btn('preset',n,'',n)).join('')}</div>${field('cd',t('rest')+' (s)',D.rt.dur,'number','min="5"')}<div class="row">${btn('rgo',t(D.rt.end?'pause':'go'),'go')}${btn('rreset',t('reset'))}</div></div><h2>${t('exs')}</h2>${exUI(v)}`;
+else h+=btn('start',t('new'),'go');
+return h+`<h2>${t('muscle')}</h2>`+M.map((m,i)=>{const h=D.list.filter(s=>exs(s).some(e=>e.m==i)),names=[...new Set(h.flatMap(s=>exs(s).filter(e=>e.m==i).map(e=>e.n)))];return`<div class="card" style="border-inline-start:5px solid ${K[i]}"><b>${m[L()]}</b> <small>× ${h.length}${h.length?' | '+t('last')+': '+h.map(s=>s.d).sort().pop():''}<br>${esc(names.join('، '))}</small></div>`}).join('')},
+hist(){if(E)return`<h1>${t('edit')}</h1><div class="card">${field('n',t('name'),E.n)}${field('d',t('date'),E.d,'date')}<div class="row">${field('i',t('in'),E.i,'time')}${field('o',t('out'),E.o,'time')}</div><div class="row">${field('r',t('restm'),+(E.r/6e4).toFixed(2),'number','min="0" step="any"')}${field('p',t('price'),E.p,'number','min="0" step="any"')}</div></div>${exUI(E)}<div class="row">${btn('esave',t('save'),'go')}${btn('cancel',t('cancel'))}</div>`;
+return`<h1>${t('hist')}</h1>${btn('manual',t('add'),'go')}<br><br>${sorted().map(s=>card(s,1)).join('')||t('empty')}`},
+stats(){const n=ymd(new Date()),rec={};sorted().reverse().forEach(s=>exs(s).forEach(e=>(rec[e.n]??=[]).push(Math.max(...e.s.map(x=>x[1])))));
+return`<h1>${t('stats')}</h1>`+[['day',D.list.filter(s=>s.d==n)],['week',week()],['month',D.list.filter(s=>s.d.startsWith(n.slice(0,7)))],['total',D.list]].map(([k,a])=>`<h2>${t(k)}</h2>`+grid([[a.length,t('count')],[dur(sum(a,s=>s.w)),t('total')],[sets(a).length,t('sets')],[sum(sets(a),x=>x[0]),t('vol')],[new Set(a.map(s=>s.d)).size,t('freq').split(' ')[0]],[sum(a,s=>s.w/36e5*s.p).toFixed(1),esc(D.cur)]])).join('')+chart()+`<h2>${t('pr')}</h2>`+Object.entries(rec).map(([k,w])=>`<div class="card"><b>${esc(k)}</b>: ${Math.max(...w)} kg<br><small dir="ltr">${w.slice(-6).join(' → ')}</small></div>`).join('')},
+set(){return`<h1>${t('set')}</h1><div class="card">${field('user',t('you'),D.user)}${field('price',t('price'),D.price,'number','min="0"')}${field('cur',t('cur'),D.cur)}</div>${btn('lang',L()?'العربية':'English','go')}`}};
+const sorted=()=>[...D.list].sort((a,b)=>(b.d+b.i).localeCompare(a.d+a.i)),week=()=>{const d=new Date();d.setDate(d.getDate()-6);return D.list.filter(s=>s.d>=ymd(d)&&s.d<=ymd(new Date()))};
+function render(){document.documentElement.lang=D.lang;document.documentElement.dir=L()?'ltr':'rtl';$('#v').innerHTML=V[view]();
+$('#nav').innerHTML=[['home','⌂'],['work','◉'],['hist','☰'],['stats','▥'],['set','⚙']].map(([k,i])=>btn('to',`<span>${i}</span>${t(k)}`,k==view?'on':'',k)).join('');tick()}
+function endRest(at){const v=D.live;if(v&&v.b){v.r+=Math.max(0,at-v.b);v.b=0}}
+function tick(){const now=Date.now(),v=D.live,R=D.rt;
+if(R.end&&now>=R.end){endRest(R.end);R.end=0;R.left=R.dur;save();beep();alertMsg(t('done'));return render()}
+if($('#now'))$('#now').textContent=new Date().toLocaleString(loc(),{dateStyle:'full',timeStyle:'short'});
+if($('#wt'))$('#wt').textContent=clk(v?(v.b||now)-v.s-v.r:0);
+if($('#rc')){const l=R.end?R.end-now:R.left*1000;$('#rc').textContent=clk(l+999).slice(3);$('#ring').style.setProperty('--a',l/R.dur/1000*360+'deg')}}
+function beep(){try{navigator.vibrate?.(400);const o=ac.createOscillator();o.connect(ac.destination);o.frequency.value=880;o.start();o.stop(ac.currentTime+.6)}catch(e){}}
+document.onclick=ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const{a,i}=b.dataset,now=Date.now(),R=D.rt,o=E||D.live,v=D.live;
+try{ac??=new AudioContext();ac.resume()}catch(e){}
+if((a=='del'||a=='rmex')&&!b.dataset.ok){b.dataset.ok=1;b.textContent=t('sure');return}
+if(a=='to'){view=i;E=null;scrollTo(0,0)}
+if(a=='start'&&!v){D.live={s:now,r:0,b:0,p:D.price,n:'',ex:[]};view='work'}
+if(a=='pause'){if(v.b){endRest(now);R.end=0;R.left=R.dur}else v.b=now}
+if(a=='preset'){R.dur=R.left=+i;if(R.end)R.end=now+i*1000}
+if(a=='rgo'){if(R.end){R.left=(R.end-now)/1000;R.end=0}else{v.b||=now;R.end=now+R.left*1000}}
+if(a=='rreset'){endRest(now);R.end=0;R.left=R.dur}
+if(a=='finish'){endRest(now);R.end=0;R.left=R.dur;const s=new Date(v.s);D.list.push({d:ymd(s),i:hm(s),o:hm(new Date(now)),r:v.r,w:now-v.s-v.r,p:v.p,n:v.n,ex:v.ex||[]});D.live=null;view='hist'}
+if(a=='set'){const n=$('#en').value.trim(),r=+$('#er').value,w=+$('#ew').value;pick=+$('#em').value;if(!n||r<1||w<0)return $('#en').focus();o.ex??=[];let e=o.ex.find(x=>x.n==n&&x.m==pick);if(!e)o.ex.push(e={n,m:pick,s:[]});e.s.push([r,w])}
+if(a=='rmex')o.ex.splice(i,1);
+if(a=='pop'){const[x,y]=i.split('.'),e=o.ex[x],s=e.s.splice(y,1)[0];pick=e.m;if(!e.s.length)o.ex.splice(x,1);save();render();$('#en').value=e.n;$('#er').value=s[0];$('#ew').value=s[1];return}
+if(a=='manual')E={d:ymd(new Date()),i:'',o:'',r:0,p:D.price,n:'',ex:[],k:-1};
+if(a=='edit'){E={...structuredClone(D.list[i]),k:+i};scrollTo(0,0)}
+if(a=='cancel')E=null;
+if(a=='esave'){const min=x=>+x.slice(0,2)*60+ +x.slice(3);let span=min(E.o)-min(E.i);if(span<0)span+=1440;if(!E.d||!E.i||!E.o||E.r<0||E.r>=span*6e4)return alertMsg(t('bad'));const{k,...s}=E;const old=D.list[k];if(!old||old.i!=s.i||old.o!=s.o||Math.abs(old.r-s.r)>999)s.w=span*6e4-s.r;else s.r=old.r;k<0?D.list.push(s):D.list[k]=s;E=null}
+if(a=='del')D.list.splice(i,1);
+if(a=='lang')D.lang=L()?'ar':'en';
+save();render()};
+document.oninput=ev=>{const{id,value:x}=ev.target;
+if(E&&['n','d','i','o','r','p'].includes(id))E[id]=id=='r'?x*6e4:id=='p'?+x:x;
+else if(id=='ln')D.live.n=x;else if(id=='user'||id=='cur')D[id]=x;else if(id=='price')D.price=Math.max(0,+x);
+else if(id=='cd'&&x>=5&&!D.rt.end){D.rt.dur=D.rt.left=+x;tick()}else return;save()};
+render();setInterval(tick,250);
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')</script></body></html>
