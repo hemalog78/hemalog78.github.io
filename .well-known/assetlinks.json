@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.hemalog78.miran",
+        "sha256_cert_fingerprints": ["81:0E:A6:10:88:CC:2C:D5:2E:C9:F7:7E:64:4C:63:10:82:33:C5:BF:B4:34:9F:75:70:91:46:15:1F:59:A7:6B"]
+      }
+    }]
